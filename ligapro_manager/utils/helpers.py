@@ -271,3 +271,71 @@ def calculate_team_rests(league_id):
     return team_rests
 
 
+def calculate_team_last_courts(league_id, exclude_match_id=None):
+    """
+    Returns the last court and date each team played on in completed matches of the league.
+    Returns:
+        dict: {
+            team_id: {
+                'court_name': str,
+                'court_color': str | None,
+                'date_text': str | None,
+                'date_short': str | None,
+                'time_text': str | None,
+            }
+        }
+    """
+    from datetime import datetime
+    from sqlalchemy.orm import joinedload
+    from models import Team, Match
+
+    months_full = [
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+    ]
+    months_short = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+
+    team_ids = {t.id for t in Team.query.filter_by(league_id=league_id).all()}
+    last_courts = {}
+
+    query = Match.query.options(joinedload(Match.court)).filter(
+        Match.league_id == league_id,
+        Match.is_completed == True
+    )
+    if exclude_match_id:
+        query = query.filter(Match.id != exclude_match_id)
+
+    completed_matches = query.order_by(Match.match_date.asc(), Match.created_at.asc()).all()
+    current_year = datetime.now().year
+
+    for m in completed_matches:
+        court_name = m.court.name if m.court else 'Sin cancha'
+        court_color = m.court.color if m.court else None
+        if m.match_date:
+            month_idx = m.match_date.month - 1
+            if m.match_date.year != current_year:
+                date_text = f"{m.match_date.day} de {months_full[month_idx]} de {m.match_date.year}"
+                date_short = f"{m.match_date.day} {months_short[month_idx]} {m.match_date.year}"
+            else:
+                date_text = f"{m.match_date.day} de {months_full[month_idx]}"
+                date_short = f"{m.match_date.day} {months_short[month_idx]}"
+            time_text = m.match_date.strftime('%I:%M %p')
+        else:
+            date_text = None
+            date_short = None
+            time_text = None
+
+        info = {
+            'court_name': court_name,
+            'court_color': court_color,
+            'date_text': date_text,
+            'date_short': date_short,
+            'time_text': time_text,
+        }
+
+        if m.home_team_id in team_ids:
+            last_courts[m.home_team_id] = info
+        if m.away_team_id in team_ids:
+            last_courts[m.away_team_id] = info
+
+    return last_courts

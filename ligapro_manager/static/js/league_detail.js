@@ -292,6 +292,42 @@ function openMatrixModal(cellData) {
 
     const homeRestEl = document.getElementById('matrix_home_rest');
     const awayRestEl = document.getElementById('matrix_away_rest');
+    const homeCourtEl = document.getElementById('matrix_home_last_court');
+    const awayCourtEl = document.getElementById('matrix_away_last_court');
+    const escapeHtml = (text) => {
+        const div = document.createElement('div');
+        div.textContent = text == null ? '' : String(text);
+        return div.innerHTML;
+    };
+    const renderMatrixLastCourt = (courtData) => {
+        if (!courtData || !courtData.court_name) {
+            return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-white/5 text-white/50 border border-white/10" title="Sin cancha previa registrada"><i class="fas fa-map-marker-alt text-[9px]"></i> sin cancha</span>`;
+        }
+        const courtName = escapeHtml(courtData.court_name);
+        const fullDate = courtData.date_text ? escapeHtml(courtData.date_text) : '';
+        const shortDate = courtData.date_short ? escapeHtml(courtData.date_short) : '';
+        const tooltip = fullDate
+            ? `Jugó por última vez en la cancha ${courtName}, el ${fullDate}`
+            : `Jugó por última vez en la cancha ${courtName}`;
+        const dateBadge = shortDate ? ` · ${shortDate}` : '';
+        const legend = fullDate
+            ? `Última cancha: ${courtName} (${fullDate})`
+            : `Última cancha: ${courtName}`;
+        return `
+            <div class="flex flex-col items-center gap-0.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30" title="${tooltip}">
+                    <i class="fas fa-map-marker-alt text-[9px]"></i> ${courtName}${dateBadge}
+                </span>
+                <span class="text-[10px] font-normal text-white/50 text-center leading-tight">${legend}</span>
+            </div>
+        `;
+    };
+    if (homeCourtEl) {
+        homeCourtEl.innerHTML = renderMatrixLastCourt(window.teamsLastCourts ? window.teamsLastCourts[cellData.home_id] : null);
+    }
+    if (awayCourtEl) {
+        awayCourtEl.innerHTML = renderMatrixLastCourt(window.teamsLastCourts ? window.teamsLastCourts[cellData.away_id] : null);
+    }
     const renderMatrixRest = (restData) => {
         const count = restData ? (restData.count || 0) : 0;
         const dates = restData ? (restData.dates || []) : [];

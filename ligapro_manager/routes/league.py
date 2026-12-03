@@ -4,7 +4,7 @@ from extensions import db
 from models import League, Team, Match, Player, Court, SeasonStat
 from forms import LeagueForm, StatForm, MatchForm
 from utils.decorators import owner_required, premium_required
-from utils.helpers import calculate_standings, normalize_name, calculate_team_rests
+from utils.helpers import calculate_standings, normalize_name, calculate_team_rests, calculate_team_last_courts
 from sqlalchemy import or_, func
 from datetime import datetime
 import json
@@ -317,6 +317,7 @@ def league_detail(league_id):
                           league=league, 
                           teams=active_teams,
                           teams_rests=teams_rests,
+                          teams_last_courts=calculate_team_last_courts(league_id),
                           courts=league.courts[:1] if not league.owner.is_active_premium else league.courts,
                           standings=standings,
                           matches=matches,

@@ -1,3 +1,25 @@
+## 1.0.15
+
+Indicador y Leyenda de Última Cancha Jugada por Equipo al Programar Partidos.
+
+- **Indicador de Última Cancha (`última cancha`)**: En los formularios para programar partido (`Programar Partido`), editar partido (`Editar Partido`) y actualizar resultado (`Registrar Resultado`), se muestra junto al indicador de descansos (`descanso xN`) un distintivo con la última cancha y fecha corta en que jugó cada equipo (ej. `La Raza · 1 dic`, o `Sin cancha previa`).
+- **Leyenda Descriptiva por Equipo**: Debajo del historial de rivales previos (`Ya jugó contra: ...`), se incluye una leyenda clara indicando dónde y cuándo jugó por última vez cada equipo (ej. `Jugó por última vez en la cancha La Raza, el 1 de diciembre.`).
+- **Alerta de Rotación de Cancha**: Cuando la liga cuenta con más de una cancha y la cancha seleccionada en el formulario coincide con la última cancha donde jugó el equipo, el distintivo se resalta en color ámbar con la etiqueta `(misma cancha)` en tiempo real para facilitar la rotación de sedes.
+- **Soporte en Matriz de Enfrentamientos**: En el modal de programación desde la matriz (`matrixMatchModal`), ambos equipos muestran su insignia y leyenda de última cancha debajo del conteo de descansos.
+
+## Modificado
+* ligapro_manager/utils/helpers.py
+* ligapro_manager/routes/match.py
+* ligapro_manager/routes/league.py
+* ligapro_manager/templates/match_form.html
+* ligapro_manager/templates/match_result_form.html
+* ligapro_manager/templates/league_detail.html
+* ligapro_manager/static/js/match_form.js
+* ligapro_manager/static/js/league_detail.js
+* README.md
+* CHANGELOG.md
+* VERSION
+
 ## 1.0.14
 
 Agrupación y Organización de Ligas por Carpetas en el Dashboard (por Cancha, Día o Categoría).
