@@ -158,6 +158,10 @@
     window.teamsMap = {{ teams_map | tojson }};
     window.teamsRests = {{ teams_rests | tojson }};
     window.teamsLastCourts = {{ teams_last_courts | tojson }};
+    window.matchDisplayConfig = {
+        showRest: {{ (league.show_rest_in_match is not false) | tojson }},
+        showLastCourt: {{ (league.show_last_court_in_match is not false) | tojson }}
+    };
 </script>
 <script src="{{ url_for('static', filename='js/match_form.js') }}?v=1.0.15"></script>
 {% endblock %}

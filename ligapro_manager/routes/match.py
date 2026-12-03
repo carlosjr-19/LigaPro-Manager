@@ -18,7 +18,7 @@ def create_match(league_id):
     # Only allow scheduling matches between active teams
     teams = Team.query.filter_by(league_id=league_id, is_deleted=False, is_hidden=False).all()
     
-    teams_rests = calculate_team_rests(league_id)
+    teams_rests = calculate_team_rests(league_id) if league.show_rest_in_match is not False else {}
     
     form = MatchForm()
     form.home_team_id.choices = [(t.id, t.name) for t in teams]
@@ -82,7 +82,7 @@ def create_match(league_id):
     teams_map = {t.id: t.name for t in all_teams_in_league}
 
     return render_template('match_form.html', form=form, league=league, 
-                         title='Programar Partido', teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league_id))
+                         title='Programar Partido', teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league_id) if league.show_last_court_in_match is not False else {})
 
 
 @match_bp.route('/matches/<match_id>/result', methods=['GET', 'POST'])
@@ -98,7 +98,7 @@ def update_match_result(match_id):
     
     form = MatchResultForm(obj=match)
     
-    teams_rests = calculate_team_rests(league.id)
+    teams_rests = calculate_team_rests(league.id) if league.show_rest_in_match is not False else {}
 
     # Populate Choice Fields (inherited from MatchForm)
     # Include all teams (even deleted ones if they are already part of the match, or just active ones)
@@ -196,7 +196,7 @@ def update_match_result(match_id):
     
     return render_template('match_result_form.html', form=form, match=match, 
                           home_team=home_team, away_team=away_team, league=league,
-                          teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league.id, exclude_match_id=match.id))
+                          teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league.id, exclude_match_id=match.id) if league.show_last_court_in_match is not False else {})
 
 
 @match_bp.route('/matches/<match_id>/delete', methods=['POST'])
@@ -323,7 +323,7 @@ def edit_match(match_id):
         flash('No se pueden editar los detalles de un partido ya jugado. Solo se puede modificar el resultado.', 'warning')
         return redirect(url_for('league.league_detail', league_id=league_id, _anchor='matches'))
         
-    teams_rests = calculate_team_rests(league_id)
+    teams_rests = calculate_team_rests(league_id) if league.show_rest_in_match is not False else {}
     form = MatchForm(obj=match)
     # Populate choices
     teams = Team.query.filter_by(league_id=league_id, is_deleted=False).all()
@@ -404,7 +404,7 @@ def edit_match(match_id):
     
     return render_template('match_form.html', form=form, league=league, match=match,
                           title='Editar Partido', teams_history=teams_history, teams_map=teams_map,
-                          teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league_id, exclude_match_id=match.id), next_action=next_action, selected_date=selected_date)
+                          teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league_id, exclude_match_id=match.id) if league.show_last_court_in_match is not False else {}, next_action=next_action, selected_date=selected_date)
 
 
 @match_bp.route('/leagues/<league_id>/reset_season', methods=['POST'])

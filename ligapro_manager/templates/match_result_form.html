@@ -52,12 +52,13 @@ function confirmDeleteMatch(form, isUltra) {
                         {% endif %}
                         <h3 class="font-bold">{{ home_team.name }}</h3>
                         <p class="text-white/40 text-xs">Local</p>
-                        {% set home_rest = teams_rests.get(home_team.id, {}).get('count', 0) if teams_rests else 0 %}
+                        {% if league.show_rest_in_match is not false %}{% set home_rest = teams_rests.get(home_team.id, {}).get('count', 0) if teams_rests else 0 %}
                         <div class="mt-1">
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold {% if home_rest > 0 %}bg-amber-500/15 text-amber-300 border border-amber-500/30{% else %}bg-white/5 text-white/50 border border-white/10{% endif %}">
                                 <i class="fas fa-bed text-[10px]"></i> descanso x{{ home_rest }}
                             </span>
                         </div>
+                        {% endif %}
                     </div>
                     <span class="text-2xl font-bold text-white/40">VS</span>
                     <div class="text-center">
@@ -70,12 +71,13 @@ function confirmDeleteMatch(form, isUltra) {
                         {% endif %}
                         <h3 class="font-bold">{{ away_team.name }}</h3>
                         <p class="text-white/40 text-xs">Visitante</p>
-                        {% set away_rest = teams_rests.get(away_team.id, {}).get('count', 0) if teams_rests else 0 %}
+                        {% if league.show_rest_in_match is not false %}{% set away_rest = teams_rests.get(away_team.id, {}).get('count', 0) if teams_rests else 0 %}
                         <div class="mt-1">
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold {% if away_rest > 0 %}bg-amber-500/15 text-amber-300 border border-amber-500/30{% else %}bg-white/5 text-white/50 border border-white/10{% endif %}">
                                 <i class="fas fa-bed text-[10px]"></i> descanso x{{ away_rest }}
                             </span>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
                 {% if match.stage not in ['regular', None] %}
@@ -222,6 +224,10 @@ function confirmDeleteMatch(form, isUltra) {
                 window.teamsMap = {{ teams_map | tojson }};
                 window.teamsRests = {{ teams_rests | tojson }};
                 window.teamsLastCourts = {{ teams_last_courts | tojson }};
+                window.matchDisplayConfig = {
+                    showRest: {{ (league.show_rest_in_match is not false) | tojson }},
+                    showLastCourt: {{ (league.show_last_court_in_match is not false) | tojson }}
+                };
             </script>
             <script src="{{ url_for('static', filename='js/match_form.js') }}?v=1.0.15"></script>
             <script src="{{ url_for('static', filename='js/match_result_form.js') }}?v=1.0.13"></script>

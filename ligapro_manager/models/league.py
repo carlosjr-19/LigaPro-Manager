@@ -51,6 +51,8 @@ class League(db.Model):
     show_player_registration_date = db.Column(db.Boolean, default=False)
     enable_player_limit = db.Column(db.Boolean, default=False)
     max_players_per_team = db.Column(db.Integer, nullable=True)
+    show_rest_in_match = db.Column(db.Boolean, default=True)
+    show_last_court_in_match = db.Column(db.Boolean, default=True)
 
     @property
     def active_teams_count(self):

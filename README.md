@@ -79,7 +79,7 @@ Sistema profesional de gestión de ligas de fútbol desarrollado con Python y Fl
 
 ## 🔄 Últimas Actualizaciones (v1.0.15)
 
-- **Indicador de Última Cancha Jugada (1.0.15)**: Visualización de la última cancha y fecha en que jugó cada equipo (insignia, leyenda y aviso de misma cancha) al programar o editar partidos y desde la matriz de enfrentamientos.
+- **Indicador de Última Cancha Jugada y Configuración (1.0.15)**: Visualización de la última cancha y fecha en que jugó cada equipo (etiqueta y aviso de misma cancha) al programar o editar partidos y desde la matriz de enfrentamientos, con checkboxes en la configuración de la liga para mostrar u ocultar descansos y última cancha.
 - **Carpetas en el Dashboard (1.0.14)**: Agrupación y organización de ligas por carpetas personalizables (por cancha, día o categoría) con pestañas y vistas separadas.
 - **Indicador de Descansos por Equipo (1.0.13)**: Visualización de descansos acumulados (`descanso xN`) y sus fechas en formularios de partidos, matriz y generador automático.
 - **Conservación de Descansos y Rol de Juegos (1.0.12)**: Preservación de equipos en descanso al regenerar jornadas e inclusión automática de descansos en reportes de próximos partidos.
