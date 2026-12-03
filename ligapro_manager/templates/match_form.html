@@ -157,6 +157,7 @@
     window.teamsHistory = {{ teams_history | tojson }};
     window.teamsMap = {{ teams_map | tojson }};
     window.teamsRests = {{ teams_rests | tojson }};
+    window.teamsLastCourts = {{ teams_last_courts | tojson }};
 </script>
-<script src="{{ url_for('static', filename='js/match_form.js') }}?v=1.0.13"></script>
+<script src="{{ url_for('static', filename='js/match_form.js') }}?v=1.0.15"></script>
 {% endblock %}

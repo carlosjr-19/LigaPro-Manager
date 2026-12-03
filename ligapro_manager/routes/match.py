@@ -6,7 +6,7 @@ from forms import MatchForm, MatchResultForm
 from utils.decorators import owner_required
 import json
 from datetime import datetime, timezone
-from utils.helpers import calculate_standings, calculate_team_rests
+from utils.helpers import calculate_standings, calculate_team_rests, calculate_team_last_courts
 
 match_bp = Blueprint('match', __name__)
 
@@ -82,7 +82,7 @@ def create_match(league_id):
     teams_map = {t.id: t.name for t in all_teams_in_league}
 
     return render_template('match_form.html', form=form, league=league, 
-                         title='Programar Partido', teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests)
+                         title='Programar Partido', teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league_id))
 
 
 @match_bp.route('/matches/<match_id>/result', methods=['GET', 'POST'])
@@ -196,7 +196,7 @@ def update_match_result(match_id):
     
     return render_template('match_result_form.html', form=form, match=match, 
                           home_team=home_team, away_team=away_team, league=league,
-                          teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests)
+                          teams_history=teams_history, teams_map=teams_map, teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league.id, exclude_match_id=match.id))
 
 
 @match_bp.route('/matches/<match_id>/delete', methods=['POST'])
@@ -404,7 +404,7 @@ def edit_match(match_id):
     
     return render_template('match_form.html', form=form, league=league, match=match,
                           title='Editar Partido', teams_history=teams_history, teams_map=teams_map,
-                          teams_rests=teams_rests, next_action=next_action, selected_date=selected_date)
+                          teams_rests=teams_rests, teams_last_courts=calculate_team_last_courts(league_id, exclude_match_id=match.id), next_action=next_action, selected_date=selected_date)
 
 
 @match_bp.route('/leagues/<league_id>/reset_season', methods=['POST'])
