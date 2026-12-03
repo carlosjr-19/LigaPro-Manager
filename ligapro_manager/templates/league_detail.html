@@ -1697,6 +1697,30 @@
                         {{ form.max_players_per_team(class="input-field w-32", type="number", min="1", form="leagueSettingsForm") }}
                     </div>
 
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        {{ form.show_rest_in_match(class="w-5 h-5 rounded border-white/20 bg-white/5 text-primary focus:ring-primary", form="leagueSettingsForm") }}
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-1">
+                                Mostrar descansos en agendar y modificar partido
+                            </label>
+                            <p class="text-xs text-white/50">
+                                Muestra el indicador de descansos acumulados (descanso xN) y sus fechas al programar o editar un partido.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        {{ form.show_last_court_in_match(class="w-5 h-5 rounded border-white/20 bg-white/5 text-primary focus:ring-primary", form="leagueSettingsForm") }}
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-1">
+                                Mostrar cancha de último partido en agendar y modificar partido
+                            </label>
+                            <p class="text-xs text-white/50">
+                                Muestra la insignia y leyenda de la última cancha y fecha en que jugó cada equipo al programar o editar un partido.
+                            </p>
+                        </div>
+                    </div>
+
                     <!-- Standing Highlighting -->
                     <div class="mt-6 pt-4 border-t border-white/10">
                         <div class="flex items-center justify-between mb-4">
@@ -2126,6 +2150,10 @@
         window.teamsHistory = {{ teams_history | tojson | safe }};
         window.teamsRests = {{ teams_rests | tojson | safe }};
         window.teamsLastCourts = {{ teams_last_courts | tojson | safe }};
+        window.matchDisplayConfig = {
+            showRest: {{ (league.show_rest_in_match is not false) | tojson | safe }},
+            showLastCourt: {{ (league.show_last_court_in_match is not false) | tojson | safe }}
+        };
     </script>
     <script src="{{ url_for('static', filename='js/league_detail.js') }}?v=1.0.15" defer></script>
     <script src="{{ url_for('static', filename='js/share_modal.js') }}" defer></script>
